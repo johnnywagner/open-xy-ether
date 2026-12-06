@@ -1,0 +1,91 @@
+{
+  "engine": {
+    "bendrange": 9557,
+    "detune": 0,
+    "highpass": 0,
+    "modulation": {
+      "aftertouch": {
+        "amount": 16383,
+        "target": 0
+      },
+      "modwheel": {
+        "amount": 16383,
+        "target": 0
+      },
+      "pitchbend": {
+        "amount": 16383,
+        "target": 0
+      },
+      "velocity": {
+        "amount": 16382,
+        "target": 0
+      }
+    },
+    "params": [
+      16711,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "playmode": "poly",
+    "portamento.amount": 0,
+    "portamento.type": 32767,
+    "transpose": 0,
+    "tuning.root": 0,
+    "tuning.scale": 0,
+    "velocity.sensitivity": 23263,
+    "volume": 16416,
+    "width": 0
+  },
+  "envelope": {
+    "amp": {
+      "attack": 0,
+      "decay": 31485,
+      "release": 30060,
+      "sustain": 32767
+    },
+    "filter": {
+      "attack": 0,
+      "decay": 3827,
+      "release": 18022,
+      "sustain": 0
+    }
+  },
+  "fx": {
+    "active": false,
+    "params": [
+      25312,
+      23100,
+      23019,
+      32767,
+      0,
+      32767,
+      0,
+      0
+    ],
+    "type": "z hipass"
+  },
+  "lfo": {
+    "active": false,
+    "params": [
+      14929,
+      32767,
+      1365,
+      10239,
+      28671,
+      0,
+      0,
+      0
+    ],
+    "type": "value"
+  },
+  "octave": 0,
+  "platform": "OP-XY",
+  "regions": [],
+  "type": "ether",
+  "version": 4
+}

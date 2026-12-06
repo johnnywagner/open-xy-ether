@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "id": "ether",
+  "name": "Ether",
+  "parameters": [
+    {
+      "id": "halo",
+      "label": "halo",
+      "default": 0.509995,
+      "mapping": {
+        "kind": "linear",
+        "minimum": 0,
+        "maximum": 1
+      },
+      "display": "percent"
+    },
+    {
+      "id": "light",
+      "label": "light",
+      "default": 0.0,
+      "mapping": {
+        "kind": "linear",
+        "minimum": 0,
+        "maximum": 1
+      },
+      "display": "percent"
+    },
+    {
+      "id": "orbit",
+      "label": "orbit",
+      "default": 0.0,
+      "mapping": {
+        "kind": "linear",
+        "minimum": 0,
+        "maximum": 1
+      },
+      "display": "percent"
+    },
+    {
+      "id": "unison",
+      "label": "unison",
+      "default": 0.0,
+      "mapping": {
+        "kind": "linear",
+        "minimum": 0,
+        "maximum": 1
+      },
+      "display": "percent"
+    }
+  ],
+  "presets": {},
+  "resources": {
+    "voiceBytes": 552,
+    "voiceAlignment": 4,
+    "voiceCapacity": 8,
+    "sharedBytes": 0,
+    "outputPeakQ31": 2147483647,
+    "display": {
+      "stateBytes": 96,
+      "stateAlignment": 8,
+      "paths": 0,
+      "points": 0,
+      "nodes": 34,
+      "texts": 8,
+      "palette": 10
+    }
+  }
+}
