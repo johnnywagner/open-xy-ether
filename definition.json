@@ -1,5 +1,5 @@
 {
-  "schema": 1,
+  "schema": 2,
   "id": "ether",
   "name": "Ether",
   "parameters": [
@@ -12,7 +12,9 @@
         "minimum": 0,
         "maximum": 1
       },
-      "display": "percent"
+      "slot": 0,
+      "unit": "none",
+      "caption": "stock00to99"
     },
     {
       "id": "light",
@@ -23,7 +25,9 @@
         "minimum": 0,
         "maximum": 1
       },
-      "display": "percent"
+      "slot": 1,
+      "unit": "none",
+      "caption": "stock00to99"
     },
     {
       "id": "orbit",
@@ -34,7 +38,9 @@
         "minimum": 0,
         "maximum": 1
       },
-      "display": "percent"
+      "slot": 2,
+      "unit": "none",
+      "caption": "stock00to99"
     },
     {
       "id": "unison",
@@ -45,7 +51,9 @@
         "minimum": 0,
         "maximum": 1
       },
-      "display": "percent"
+      "slot": 3,
+      "unit": "none",
+      "caption": "stock00to99"
     }
   ],
   "presets": {},
@@ -62,7 +70,34 @@
       "points": 0,
       "nodes": 34,
       "texts": 8,
-      "palette": 10
+      "palette": 10,
+      "affine": 1,
+      "fullCanvas": 1
     }
+  },
+  "savedOrder": {
+    "parameters": [
+      [
+        "halo",
+        false,
+        []
+      ],
+      [
+        "light",
+        false,
+        []
+      ],
+      [
+        "orbit",
+        false,
+        []
+      ],
+      [
+        "unison",
+        false,
+        []
+      ]
+    ],
+    "shift": []
   }
 }

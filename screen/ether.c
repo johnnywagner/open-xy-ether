@@ -70,7 +70,7 @@ static void cube_faces(xyd_art *a, u32 slot) {
 
 static void art(xyd_art *a) {
     art_begin(a, 0, 0, NODES, 10);   // greys 0..8 and white 9
-    art_own_header(a);                       // no header bar: the titles and values sit on black
+    sc_panel(a, 0);                       // no header bar: the titles and values sit on black
     for (u32 k = 0; k < N / 2; k++) cube_faces(a, k);           // the far five
     {
         // the crystal: an octahedron, its middle corners left, front, right; four faces toward us
@@ -119,7 +119,8 @@ static void display(void *sv, const xyd_input *in, xyd_frame *f) {
         // spin: the ring itself turns, up to a third of a turn a second (squared, as unison)
         s->turn += (u32)(((((spin * spin) >> 10) * 21845) >> 10) * dt >> 10);
     }
-    const u32 head = (u32)((s->spin + 512) >> 10) % N;
+    const u32 nearest = (u32)((s->spin + 512) >> 10);
+    const u32 head = nearest == N ? 0 : nearest;
     // each note bounces the next cube along (the first note the lit one)
     if (n.fresh && !still) {
         s->last = s->last < 0 ? (i32)head : (s->last + 1) % N;
@@ -137,7 +138,9 @@ static void display(void *sv, const xyd_input *in, xyd_frame *f) {
     i32 cx[N], cy[N], key[N], cs[N], sn_[N];
     u32 slot[N];
     for (u32 i = 0; i < N; i++) {
-        const u32 t = (u32)((i * 65536u) / N) + s->turn;
+        // floor(i * 65536 / 10) for the ten cubes, in Q16 turns.
+        static const u16 offset[N] = {0, 6553, 13107, 19660, 26214, 32768, 39321, 45875, 52428, 58982};
+        const u32 t = offset[i] + s->turn;
         const i32 c = sc_cos_turns(t), sn = sc_sin_turns(t);
         const i32 x = RR * c - (i32)(S * 512), y = RR * sn - (i32)(S * 512);   // Q10 px on the ground
         cx[i] = (CX << 10) + (((x - y) * 887) >> 10);
@@ -150,7 +153,7 @@ static void display(void *sv, const xyd_input *in, xyd_frame *f) {
     }
     for (u32 k = 0; k < N; k++) {
         const u32 i = slot[k];
-        const u32 dist = (head + N - i) % N;
+        const u32 dist = head >= i ? head - i : head + N - i;
         const i32 best = (i32)dist < tail ? (i32)dist : 99;
         const u32 top = best < 99 ? ramp[best > 7 ? 7 : best] : 2;
         i32 y = cy[i];

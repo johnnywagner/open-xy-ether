@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "sdk": "1.25",
+  "sdk": "^2.0",
   "kind": "synth",
   "description": "Ten sine partials led by the 7th, 11th and 13th harmonics, stepped through in-tune intervals, arpeggiated and doubled.",
   "presetDefaults": {
