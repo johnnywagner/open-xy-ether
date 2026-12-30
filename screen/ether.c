@@ -52,6 +52,7 @@ typedef struct {
     i32 hop[N];       // Q10 s since each cube's bounce started, or -1
     i32 last;         // the cube the last note bounced, or -1
     u8 ready;
+    u16 entrance;
 } ether_state;
 
 static void iso(float *o, float x, float y, float z) { o[0] = (x - y) * .866f; o[1] = (x + y) * .5f - z; }
@@ -103,6 +104,10 @@ static void display(void *sv, const xyd_input *in, xyd_frame *f) {
     sc_own_header(f, in, titles);
     const i32 halo = xyd_amount(in->parameters[0]), bright = xyd_amount(in->parameters[1]), spin = sweep(in, 2, SPIN_LO, SPIN_HI);
     const i32 dt = xyd_clamp(in->elapsed, 0, 102), still = in->reduced_motion;
+    // The ring opens out as the crystal rises. Keep the orbit and note hops independent.
+    const i32 left = sc_entrance(&s->entrance, in, !s->ready, 640);
+    const i32 opening = left ? (left * left + 200) / 400 : 0;   // 625 ms, squared remaining fraction
+    const i32 radius = (RR << 10) - 10 * opening;
     if (!s->ready) {
         s->ready = 1; s->spin = 0; s->rush = 0; s->turn = 0; s->last = -1;
         for (u32 i = 0; i < N; i++) s->hop[i] = -1;
@@ -142,7 +147,8 @@ static void display(void *sv, const xyd_input *in, xyd_frame *f) {
         static const u16 offset[N] = {0, 6553, 13107, 19660, 26214, 32768, 39321, 45875, 52428, 58982};
         const u32 t = offset[i] + s->turn;
         const i32 c = sc_cos_turns(t), sn = sc_sin_turns(t);
-        const i32 x = RR * c - (i32)(S * 512), y = RR * sn - (i32)(S * 512);   // Q10 px on the ground
+        const i32 x = ((radius * c) >> 10) - (i32)(S * 512);
+        const i32 y = ((radius * sn) >> 10) - (i32)(S * 512);   // Q10 px on the ground
         cx[i] = (CX << 10) + (((x - y) * 887) >> 10);
         cy[i] = (CY << 10) + ((x + y) >> 1);
         key[i] = c + sn;                                              // larger is nearer
@@ -176,7 +182,7 @@ static void display(void *sv, const xyd_input *in, xyd_frame *f) {
     // low in glow the faces turned from the light fall to the darkest grey (19), never to black
     static const i32 step[4] = {0, -1, -2, -3};                       // top left brightest .. bottom right
     for (u32 k = 0; k < LIGHTS; k++)
-        xyd_place(f, LIGHT0 + k, CX << 10, LIGHT_Y << 10, swell, grey[xyd_clamp(lv + step[k], 1, 8)], XYD_FILL_AND_STROKE);
+        xyd_place(f, LIGHT0 + k, CX << 10, (LIGHT_Y << 10) + 8 * opening, swell, grey[xyd_clamp(lv + step[k], 1, 8)], XYD_FILL_AND_STROKE);
 }
 
 typedef ether_state sc_state;   // the screen's state by one name, so a machine can check it fits its DisplayState
