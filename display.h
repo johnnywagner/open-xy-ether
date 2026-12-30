@@ -6,5 +6,5 @@
 namespace ether {
 // resources.display in definition.json: paths, points, nodes, texts, palette.
 using Frame = opxy::draw::AffineFrame<0, 0, 34, 8, 10>;
-struct alignas(8) DisplayState { opxy::u32 words[24]; };   // the screen's own state (96 bytes)
+struct alignas(8) DisplayState { opxy::u32 words[20]; };   // the screen's own state (76 bytes)
 }

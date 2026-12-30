@@ -32,6 +32,11 @@ Note the SDK commit and firmware each full pass used.
       the cube ring opens for 625 ms while the crystal rises. Orbit and hops keep their normal speed.
 - [ ] The header stays still. Notes and knob turns work during it and do not
       restart it. With reduced motion enabled, the finished pose appears immediately.
+- [ ] At Orbit 00 the ring still turns slowly. Try Orbit 99 and Light 99 with rapid key presses.
+      Watch cubes pass in front of and behind the crystal. Check for jumps or swapped face shading.
+- [ ] Retrigger during the entrance and release a chord. Check the overlapping double hops and
+      crystal swell. Toggle reduced motion mid-hop, turn Halo and Light, then resume motion.
+      The header and lighting should update while frozen and completed hops should stay finished.
 
 - [ ] Switch between Prism and this page. Compare the label and digit baselines at 00, 09, 10 and 99.
       Check for clipping at the bottom of the bar and for duplicate text.
